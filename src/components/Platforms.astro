@@ -1,0 +1,55 @@
+---
+// Generic Lucide-style icons only (no OS logos/trademarks) -- Windows, macOS, and Linux all
+// point at the same signPDF-Desktop repo, since it's one cross-platform app, not three.
+const platforms = [
+  {
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`,
+    name: 'Android',
+    note: 'Kotlin, minSdk 26',
+    href: 'https://github.com/wantox86/signPdf',
+  },
+  {
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
+    name: 'Windows',
+    note: 'Desktop app',
+    href: 'https://github.com/wantox86/signPDF-Desktop',
+  },
+  {
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg>`,
+    name: 'macOS',
+    note: 'Desktop app',
+    href: 'https://github.com/wantox86/signPDF-Desktop',
+  },
+  {
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`,
+    name: 'Linux',
+    note: 'Desktop app',
+    href: 'https://github.com/wantox86/signPDF-Desktop',
+  },
+];
+---
+<section id="platforms" class="py-20 md:py-24 bg-gray-900/40">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center mb-14">
+      <h2 class="text-3xl font-semibold text-gray-50 mb-4">Available Everywhere</h2>
+      <p class="text-gray-400 max-w-xl mx-auto">
+        One app on your phone, another on your desktop — same idea, no lock-in between them.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+      {platforms.map((p) => (
+        <a
+          href={p.href}
+          class="rounded-xl border border-gray-800 bg-gray-950 p-6 text-center hover:border-gray-700 transition-colors"
+        >
+          <div class="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-brand/10 text-brand">
+            <Fragment set:html={p.icon} />
+          </div>
+          <h3 class="text-lg font-medium text-gray-50">{p.name}</h3>
+          <p class="text-sm text-gray-500 mt-1">{p.note}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

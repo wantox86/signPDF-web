@@ -1,0 +1,64 @@
+---
+// Placeholder mode: neither signPdf nor signPDF-Desktop publishes a public release artifact
+// yet (signPdf's CI only produces a login-gated, 30-day CI artifact; signPDF-Desktop has no
+// release workflow at all). Linking to a releases/latest/download/ URL here would 404 on day
+// one. Buttons below link to each repo's README/build-from-source instructions instead of a
+// dead file link -- see CLAUDE.md's "Known Gap" for the follow-up work this is waiting on.
+const platforms = [
+  {
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`,
+    label: 'Android',
+    sub: 'Build from source (APK)',
+    href: 'https://github.com/wantox86/signPdf#build--run',
+    primary: true,
+  },
+  {
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
+    label: 'Windows / macOS / Linux',
+    sub: 'Build from source',
+    href: 'https://github.com/wantox86/signPDF-Desktop#installation-from-source',
+    primary: false,
+  },
+];
+---
+<section id="download" class="py-20 md:py-24">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 text-center">
+    <h2 class="text-3xl font-semibold text-gray-50 mb-4">Download SignPDF</h2>
+
+    <div class="inline-flex items-center gap-2 rounded-full border border-gray-700 bg-gray-900 px-4 py-1.5 text-xs text-gray-400 mb-8">
+      <span class="h-1.5 w-1.5 rounded-full bg-yellow-500"></span>
+      Prebuilt downloads coming soon — build from source in the meantime
+    </div>
+
+    <!-- Placeholder download buttons -->
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+      {platforms.map((p) => (
+        <a
+          href={p.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class={
+            p.primary
+              ? 'flex items-center gap-3 rounded-lg bg-brand hover:bg-brand-dark text-gray-950 font-medium px-6 py-3.5 transition-colors w-full sm:w-auto justify-center'
+              : 'flex items-center gap-3 rounded-lg border border-gray-700 hover:border-gray-500 text-gray-300 hover:text-gray-100 px-6 py-3.5 transition-colors w-full sm:w-auto justify-center'
+          }
+        >
+          <Fragment set:html={p.icon} />
+          <span class="flex flex-col text-left">
+            <span class="text-sm font-medium leading-tight">{p.label}</span>
+            <span class={`text-xs leading-tight ${p.primary ? 'text-gray-700' : 'text-gray-500'}`}>{p.sub}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+
+    <div class="mx-auto max-w-xl rounded-xl border border-gray-800 bg-gray-900/60 px-5 py-4 text-sm text-gray-400 text-left">
+      <p class="font-medium text-gray-200 mb-1">No signed builds yet</p>
+      <p>
+        Both apps are open source and can be built from source today (links above go straight to
+        each repo's build instructions). Signed, one-click installers are on the roadmap — this
+        page will switch to real download buttons once they exist.
+      </p>
+    </div>
+  </div>
+</section>

@@ -99,7 +99,9 @@ Typography: Inter (Google Fonts). H1 `text-5xl md:text-6xl font-semibold`, body
   newer Astro/Tailwind defaults `create-astro`/`astro add` install today — see "Known gotcha"
   below), `BaseLayout`/`Navbar`/`Hero`/`Footer`, GitHub Actions deploy workflow. Verified: local
   `npm run build` succeeds, Tailwind compiles the brand color correctly.
-- [ ] **Phase 2** — `Features.astro`, `Platforms.astro`, `Download.astro` (placeholder mode).
+- [x] **Phase 2** — `Features.astro`, `Platforms.astro`, `Download.astro` (placeholder mode).
+  Download buttons link to each repo's build-from-source README section (verified those anchor
+  IDs actually exist on GitHub), not a `releases/latest/download/` URL.
 - [ ] **Phase 3** — `Screenshots.astro`, blocked on real screenshots being supplied (none exist
   in `signPdf` or `signPDF-Desktop` today).
 - [ ] **Phase 4** — sitemap, robots.txt, full meta tags + `og-image.png`, Lighthouse pass, mobile
