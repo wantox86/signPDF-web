@@ -1,15 +1,18 @@
 ---
-// Placeholder mode: neither signPdf nor signPDF-Desktop publishes a public release artifact
-// yet (signPdf's CI only produces a login-gated, 30-day CI artifact; signPDF-Desktop has no
-// release workflow at all). Linking to a releases/latest/download/ URL here would 404 on day
-// one. Buttons below link to each repo's README/build-from-source instructions instead of a
-// dead file link -- see CLAUDE.md's "Known Gap" for the follow-up work this is waiting on.
+// Android now has a real, tag-triggered GitHub Release (signPdf's .github/workflows/release.yml,
+// debug-signed APK attached as SignPDF.apk) -- verified releases/latest/download/SignPDF.apk
+// resolves with a 200 before wiring this up.
+//
+// Desktop does not: signPDF-Desktop can't cross-compile, so its release (tag v1.0.0, see that
+// repo's README "Publishing a Release") stays a draft until binaries are uploaded manually per
+// platform. Keep this link pointed at build-from-source instructions until that draft is
+// published with real assets -- see CLAUDE.md's "Known Gap".
 const platforms = [
   {
     icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`,
     label: 'Android',
-    sub: 'Build from source (APK)',
-    href: 'https://github.com/wantox86/signPdf#build--run',
+    sub: 'APK — v1.0.0',
+    href: 'https://github.com/wantox86/signPdf/releases/latest/download/SignPDF.apk',
     primary: true,
   },
   {
@@ -26,11 +29,11 @@ const platforms = [
     <h2 class="text-3xl font-semibold text-gray-50 mb-4">Download SignPDF</h2>
 
     <div class="inline-flex items-center gap-2 rounded-full border border-gray-700 bg-gray-900 px-4 py-1.5 text-xs text-gray-400 mb-8">
-      <span class="h-1.5 w-1.5 rounded-full bg-yellow-500"></span>
-      Prebuilt downloads coming soon — build from source in the meantime
+      <span class="h-1.5 w-1.5 rounded-full bg-brand"></span>
+      Android APK is live — Desktop builds are coming soon
     </div>
 
-    <!-- Placeholder download buttons -->
+    <!-- Download buttons -->
     <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
       {platforms.map((p) => (
         <a
@@ -53,11 +56,11 @@ const platforms = [
     </div>
 
     <div class="mx-auto max-w-xl rounded-xl border border-gray-800 bg-gray-900/60 px-5 py-4 text-sm text-gray-400 text-left">
-      <p class="font-medium text-gray-200 mb-1">No signed builds yet</p>
+      <p class="font-medium text-gray-200 mb-1">Not code-signed yet</p>
       <p>
-        Both apps are open source and can be built from source today (links above go straight to
-        each repo's build instructions). Signed, one-click installers are on the roadmap — this
-        page will switch to real download buttons once they exist.
+        The Android APK is signed with a shared debug key (not a Play Store release) — Android
+        may warn about an unknown source on install. Desktop installers aren't published yet;
+        the link above goes straight to build-from-source instructions in the meantime.
       </p>
     </div>
   </div>

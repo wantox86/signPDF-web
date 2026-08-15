@@ -22,7 +22,7 @@ One of **four** repos in the product family (three clients/backend + this site),
 
 | Repo | Role |
 |---|---|
-| `signPdf` (`~/Documents/Github/signPdf`) | Android client, has Cloud Signature Sync (branch `feature/cloud-signature-sync`, not yet merged) |
+| `signPdf` (`~/Documents/Github/signPdf`) | Android client, has Cloud Signature Sync (merged to `main` via PR #4) |
 | `signPDF-Desktop` (`~/Documents/Github/signPDF-Desktop`) | Windows/macOS/Linux client, no cloud sync yet |
 | `signPDF-Backend` (`~/Documents/Github/signPDF-Backend`) | Cloud Signature Sync API, Go + MySQL, private |
 | `signPDF-web` (this repo) | Public landing/download page — links out to the other three, doesn't call any of their APIs |
@@ -33,20 +33,23 @@ release download URLs — see "Known Gap" below).
 
 ---
 
-## Known Gap: no real downloads yet
+## Known Gap: Desktop has no real download yet (Android does)
 
-Neither `signPdf` nor `signPDF-Desktop` currently publishes a public, stable release artifact:
-- `signPdf`: CI (`build-android.yml`) only uploads a `signpdf-debug-apk` **workflow artifact**
-  (needs a GitHub login, 30-day retention, not a stable public URL).
-- `signPDF-Desktop`: has PyInstaller build scripts but **no GitHub Actions workflow at all**, no
-  git tags, no releases.
+**Android — solved.** `signPdf` has a tag-triggered release workflow
+(`.github/workflows/release.yml`) that builds and publishes a GitHub Release with the debug-
+signed APK attached as `SignPDF.apk` on every `v*` tag push. First release: `v1.0.0`
+(https://github.com/wantox86/signPdf/releases/tag/v1.0.0). `Download.astro`'s Android button
+links straight to `releases/latest/download/SignPDF.apk` — verified this resolves with a 200
+before wiring it up, not just assumed.
 
-**Decision (confirmed with the user):** this site launches with placeholder/manual-instructions
-download copy rather than blocking on building real release pipelines in those two repos first.
-Setting up `releases/latest/download/...`-style real downloads is tracked as separate, later work
-in `signPdf`/`signPDF-Desktop` — not part of this repo's scope. Don't wire `Download.astro` up to
-a `releases/latest/download/` URL until those pipelines actually exist and have been verified to
-produce a real asset at that URL — a broken download button is worse than an honest "coming soon."
+**Desktop — still pending.** `signPDF-Desktop` can't cross-compile (each platform must be built
+on that platform), so there's no CI for it and no automation possible the way Android has. A
+draft release (tag `v1.0.0`, see that repo's README "Publishing a Release" section) exists as the
+upload destination once someone builds and manually uploads Windows/macOS/Linux binaries via
+`gh release upload`. Until that draft has real assets and is published, `Download.astro`'s
+Desktop button stays pointed at build-from-source instructions, not a `releases/latest/download/`
+URL that would 404. When it's ready: update the Desktop entry in `Download.astro` the same way
+the Android one was (real URL, verify with `curl` before pushing, update the status badge copy).
 
 ---
 
