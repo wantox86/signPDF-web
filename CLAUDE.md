@@ -112,6 +112,12 @@ Typography: Inter (Google Fonts). H1 `text-5xl md:text-6xl font-semibold`, body
   from `og-image.svg` via `npx resvg-cli`, 1200×630), branded `favicon.png`/`favicon.ico` (from
   `signPdf`'s app icon). Two real bugs were caught and fixed during this pass — see "Known
   gotcha" below (`BASE_URL` trailing slash) and the sitemap version pin.
+- [x] **Post-launch tweak** — Hero headline dropped "Offline by default" (now "Sign, Initial, and
+  Manage Your PDF. Anywhere."). Added two real image assets: `public/logo.jpg` (signPdf's actual
+  app icon, copied from `signPdf/res/sign-pdf.jpg`, shown as a small rounded badge above the
+  headline) and `public/hero-graphic.jpg` (a marketing graphic supplied by the user, shown full-
+  width below the CTA buttons as the hero visual — re-encoded from the original 1.5MB PNG to an
+  ~326KB JPEG at quality 85 via `sips`, same visual result, much lighter page weight).
 
 ### Screenshot Format (for Phase 3's placeholders)
 
