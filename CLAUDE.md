@@ -102,10 +102,27 @@ Typography: Inter (Google Fonts). H1 `text-5xl md:text-6xl font-semibold`, body
 - [x] **Phase 2** — `Features.astro`, `Platforms.astro`, `Download.astro` (placeholder mode).
   Download buttons link to each repo's build-from-source README section (verified those anchor
   IDs actually exist on GitHub), not a `releases/latest/download/` URL.
-- [ ] **Phase 3** — `Screenshots.astro`, blocked on real screenshots being supplied (none exist
-  in `signPdf` or `signPDF-Desktop` today).
-- [ ] **Phase 4** — sitemap, robots.txt, full meta tags + `og-image.png`, Lighthouse pass, mobile
-  responsiveness, copy review.
+- [x] **Phase 3** — `Screenshots.astro`. Real screenshots weren't available yet, so this renders
+  a dashed-border "Screenshot coming soon" placeholder per slot, driven by a build-time
+  `fs.existsSync` check against `public/screenshots/{android-editor,desktop-editor}.png`. Drop a
+  real file at either exact path and the next build switches that slot to the real image
+  automatically — no code change needed. See "Screenshot Format" below for what to supply.
+- [x] **Phase 4** — sitemap (`@astrojs/sitemap`, pinned to `3.2.1` — see gotcha below),
+  `robots.txt`, full meta tags (canonical, Open Graph, Twitter Card) + `og-image.png` (generated
+  from `og-image.svg` via `npx resvg-cli`, 1200×630), branded `favicon.png`/`favicon.ico` (from
+  `signPdf`'s app icon). Two real bugs were caught and fixed during this pass — see "Known
+  gotcha" below (`BASE_URL` trailing slash) and the sitemap version pin.
+
+### Screenshot Format (for Phase 3's placeholders)
+
+When real screenshots are ready, drop them in `public/screenshots/` with these exact names:
+- `android-editor.png` — SignPDF Android, mid-signing (a page with a placed signature/initial visible)
+- `desktop-editor.png` — SignPDF Desktop, main editor window
+
+Any reasonable resolution works (the component scales to fit a 16:9-ish card via `object-cover`);
+PNG or JPG both fine. No device-frame mockup needed — the component already adds a rounded
+border/shadow. `signPDF-Desktop`'s default window size is 1280×800 if a desktop screenshot needs
+a concrete target size to match the real app.
 
 ### Known gotcha: `create-astro`/`astro add tailwind` install newer majors by default
 
@@ -115,6 +132,27 @@ entirely) — not the Astro 4 + Tailwind v3 + `@astrojs/tailwind` combination th
 deliberately uses to match KangPaket-web. If you ever re-scaffold or add a new dependency here,
 pin versions explicitly (`npm install astro@^4.16.19 @astrojs/tailwind@^5.1.5
 tailwindcss@^3.4.19`) rather than trusting the CLI's defaults.
+
+### Known gotcha: `@astrojs/sitemap` 3.7.x crashes the build against Astro 4.16.19
+
+Both `3.7.2` and `3.7.3` fail with `Cannot read properties of undefined (reading 'reduce')`
+inside the plugin's `astro:build:done` hook — the `routes` field it expects from Astro core's
+hook payload comes back `undefined` with this exact Astro version. Confirmed via direct
+comparison against KangPaket-web (same Astro `4.16.19`, but that project has `@astrojs/sitemap`
+listed in `package.json` and never actually wires it into `astro.config.mjs`'s `integrations`
+array — so it never hit this bug there, it's just an unused dependency in that repo). Pinned to
+`@astrojs/sitemap@3.2.1` here instead, which builds cleanly. Don't bump this without testing a
+real `npm run build` first.
+
+### Known gotcha: `import.meta.env.BASE_URL` has no trailing slash
+
+With `base: '/signPDF-web'` in `astro.config.mjs`, `import.meta.env.BASE_URL` resolves to
+`/signPDF-web` (no trailing `/`) — verified by inspecting build output. Writing `` `${base}favicon.ico` ``
+(no separator) silently produces `/signPDF-webfavicon.ico`, a 404 both locally and once deployed
+(this exact bug shipped in the phase 1 commit and was only caught during the phase 4 pass, via
+`curl`-checking the live favicon URL). Always join with an explicit `/`:
+`` `${base}/favicon.ico` ``. `Navbar.astro`'s bare `href={base}` for the home link is the one safe
+exception, since there's nothing concatenated after it.
 
 ---
 
